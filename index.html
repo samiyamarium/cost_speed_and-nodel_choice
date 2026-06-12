@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Cost, Speed & Model Selection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --pink:#ffd6e7;
+    --pink-dark:#f4a6c1;
+    --silver:#f3f4f6;
+    --silver-dark:#d1d5db;
+    --text:#2b2b2b;
+}
+
+body{
+    margin:0;
+    font-family:Segoe UI, sans-serif;
+    background:linear-gradient(135deg,#ffeaf3,#f5f5f5);
+    color:var(--text);
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,var(--pink-dark),var(--silver-dark));
+    padding:40px;
+    text-align:center;
+    color:#5a2b3a;
+}
+
+header h1{
+    margin:0;
+    font-size:28px;
+}
+
+header p{
+    margin-top:8px;
+    font-size:14px;
+}
+
+/* GRID */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-left:6px solid var(--pink-dark);
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    background:#fff7fb;
+    border-left:6px solid var(--silver-dark);
+}
+
+.card h3{
+    margin-top:0;
+    color:#b04a73;
+}
+
+.tag{
+    display:inline-block;
+    background:var(--pink);
+    padding:4px 10px;
+    border-radius:10px;
+    font-size:12px;
+    margin-bottom:10px;
+    color:#6b2c44;
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.55);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-content{
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    width:85%;
+    max-width:750px;
+    animation:pop 0.25s ease;
+    border-left:6px solid var(--pink-dark);
+}
+
+@keyframes pop{
+    from{transform:scale(0.7);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.close{
+    float:right;
+    font-size:22px;
+    cursor:pointer;
+    color:#d6336c;
+}
+
+/* TEXT */
+ul{
+    margin-left:20px;
+}
+
+.section-title{
+    font-weight:bold;
+    color:#b04a73;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+    background:#f2f2f2;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AI Model Cost, Speed & Selection</h1>
+<p>Latency • Token Economics • Routing • Reasoning Trade-offs</p>
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<div class="card" onclick="openPopup('p1')">
+<span class="tag">Core Shift</span>
+<h3>Model Selection Logic</h3>
+<p>Choosing models based on task, not size</p>
+</div>
+
+<div class="card" onclick="openPopup('p2')">
+<span class="tag">Speed</span>
+<h3>Latency & TTFT</h3>
+<p>Why response time matters in AI systems</p>
+</div>
+
+<div class="card" onclick="openPopup('p3')">
+<span class="tag">Cost</span>
+<h3>Token Economics</h3>
+<p>How AI usage translates into cost</p>
+</div>
+
+<div class="card" onclick="openPopup('p4')">
+<span class="tag">Architecture</span>
+<h3>Model Routing</h3>
+<p>Dynamic selection of fast vs smart models</p>
+</div>
+
+<div class="card" onclick="openPopup('p5')">
+<span class="tag">High-End</span>
+<h3>Frontier Models</h3>
+<p>Best reasoning but high cost & latency</p>
+</div>
+
+<div class="card" onclick="openPopup('p6')">
+<span class="tag">System Design</span>
+<h3>AI Pipelines</h3>
+<p>Multi-model workflows for efficiency</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<span class="close" onclick="closePopup()">×</span>
+<div id="popup-text"></div>
+</div>
+</div>
+
+<footer>
+AI systems optimize cost, speed, and reasoning using intelligent model routing architectures.
+</footer>
+
+<script>
+
+function openPopup(id){
+
+const data={
+
+p1:`
+<div class="section-title">Model Selection Shift</div>
+<ul>
+<li>Modern AI systems do NOT rely on one model</li>
+<li>Selection depends on task complexity</li>
+<li>Trade-off: speed vs reasoning vs cost</li>
+<li>System decides dynamically (not user)</li>
+</ul>
+`,
+
+p2:`
+<div class="section-title">Latency & TTFT (Time To First Token)</div>
+<ul>
+<li>TTFT measures how fast AI starts responding</li>
+<li>Critical for chat apps & real-time UX</li>
+<li>Small models reduce latency significantly</li>
+<li>Streaming responses improve perceived speed</li>
+</ul>
+`,
+
+p3:`
+<div class="section-title">Token Economics</div>
+<ul>
+<li>AI pricing is based on input/output tokens</li>
+<li>Output tokens are usually more expensive</li>
+<li>Long responses increase cost exponentially</li>
+<li>Optimization = reduce unnecessary tokens</li>
+</ul>
+`,
+
+p4:`
+<div class="section-title">Model Routing Architecture</div>
+<ul>
+<li>System selects model per request</li>
+<li>Simple tasks → fast models</li>
+<li>Complex reasoning → large models</li>
+<li>Hybrid pipelines reduce cost + improve performance</li>
+</ul>
+`,
+
+p5:`
+<div class="section-title">Frontier Models</div>
+<ul>
+<li>Highest reasoning capability</li>
+<li>Used for multi-step planning & analysis</li>
+<li>High cost per token</li>
+<li>Higher latency but best accuracy</li>
+</ul>
+`,
+
+p6:`
+<div class="section-title">AI Pipeline Design</div>
+<ul>
+<li>Multiple models work in sequence</li>
+<li>Example: small model → filter → large model reasoning</li>
+<li>Improves efficiency and scalability</li>
+<li>Core idea: “right model for right step”</li>
+</ul>
+`
+
+};
+
+document.getElementById("popup-text").innerHTML=data[id];
+document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
